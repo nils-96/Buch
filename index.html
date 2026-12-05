@@ -4,9 +4,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: Kopf, Reiter, eine Spalte; Wetten sehen wie Wettscheine aus */
-:root{--bg:#eef1ee;--card:#fcfcfb;--fg:#131a16;--mut:#5c6a62;--line:#d5ddd7;--acc:#17633f;--acct:#fff;--pos:#2a78d6;--neg:#e34948;--warn:#8a5a00;--warnbg:#fff1cc}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1411;--card:#1a1a19;--fg:#eef3ef;--mut:#9aa89f;--line:#2e3631;--acc:#5fd39a;--acct:#08150e;--pos:#3987e5;--neg:#e66767;--warn:#ffd36b;--warnbg:#33290d;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1411;--card:#1a1a19;--fg:#eef3ef;--mut:#9aa89f;--line:#2e3631;--acc:#5fd39a;--acct:#08150e;--pos:#3987e5;--neg:#e66767;--warn:#ffd36b;--warnbg:#33290d;color-scheme:dark}
+:root{--bg:#f6f8fc;--card:#ffffff;--fg:#17203a;--mut:#667089;--line:#e3e8f2;--acc:#2f6bff;--acct:#fff;--pos:#12805c;--neg:#d33f49;--warn:#7a5200;--warnbg:#fff5da;color-scheme:light}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:15px/1.5 Inter,system-ui,sans-serif;padding-block:16px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 main{max-width:860px;margin:auto;display:flex;flex-direction:column;gap:14px}
@@ -44,10 +42,19 @@ td:first-child,th:first-child{text-align:left}
 .track{position:relative;height:12px}.track:before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--mut)}
 .track i{position:absolute;top:0;bottom:0}
 .pre{white-space:pre-wrap;font-size:14px}
+h1,h2,h3,.big{font-family:Inter,system-ui,sans-serif}h1{text-transform:none;font-size:28px;letter-spacing:-.02em}h3{font-size:16px}.big{font-size:24px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#e9eef8;border:0;border-radius:14px;padding:4px;overflow:visible}
+nav button{border:0;border-radius:10px;padding:9px 2px;font-size:13px;white-space:normal;line-height:1.2}
+nav button[aria-selected=true]{background:#fff;color:var(--acc);box-shadow:0 1px 4px #17203a1f}
+.card{border:0;border-radius:18px;padding:16px;box-shadow:0 2px 12px #17203a0f}
+button{border-radius:12px;padding:10px 14px;min-height:42px}input,select{border-radius:12px;padding:10px 12px;min-height:44px;background:#fff}
+button.link{border:0;background:none;color:var(--neg);padding:0;min-height:0}
+.slip{border-top:1px solid var(--line);padding-top:12px;gap:8px}.pick{display:flex;gap:8px;align-items:flex-end}.pick label{flex:1}
+#drop{border-radius:18px;background:#fff}.track:before{background:var(--line)}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;700&display=swap">
 <main>
-<header class="row sp"><h1>Wettbuch</h1><span class="mut" id="store">Lade …</span></header>
+<header class="row sp"><h1>Wettbuch <span class="mut" style="font-size:12px">v4</span></h1><span class="mut" id="store">Lade …</span></header>
 <nav id="nav" role="tablist"></nav>
 <div id="alerts"></div>
 <div id="view" style="display:flex;flex-direction:column;gap:14px"></div>
@@ -112,10 +119,12 @@ const TIPS={"Gewinner":["Team 1 gewinnt","Unentschieden","Team 2 gewinnt"],
 "Handicap":[1,2].flatMap(t=>["-","+"].flatMap(v=>half.map(n=>`Team ${t} Handicap ${v}${n}`))),
 "Beide treffen":["Beide Teams treffen: Ja","Beide Teams treffen: Nein"]};
 const known=p=>Object.values(TIPS).some(a=>a.includes(p));
-function legRow(l,j,i,n){const own=l.own||(!!(l.pick||l.market)&&!known(l.pick));
-return`<div class="slip"><div class="row sp"><span class="mut">Spiel ${j+1}</span>${n>1?`<button type="button" data-act="delleg" data-id="${i}" data-j="${j}">Entfernen</button>`:""}</div><div class="grid">${fld("Spiel (Team 1 – Team 2)",`legs.${j}.match`,l.match)}
-<label>Dein Tipp<select data-pick="${j}"><option value="">Bitte wählen</option>${Object.entries(TIPS).map(([g,a])=>`<optgroup label="${g}">${a.map(t=>`<option ${!own&&l.pick===t?"selected":""}>${t}</option>`).join("")}</optgroup>`).join("")}<option value="own" ${own?"selected":""}>Eigener Tipp …</option></select></label>
-${own?fld("Markt",`legs.${j}.market`,l.market)+fld("Eigener Tipp",`legs.${j}.pick`,l.pick):""}${fld("Quote",`legs.${j}.odds`,l.odds,"text",dec)}</div></div>`}
+const picksOf=l=>l.picks??=String(l.pick||"").split(" + ").map(v=>({v,own:!!v&&!known(v)}));
+function legRow(l,j,i,n){const ps=picksOf(l);
+return`<div class="slip"><div class="row sp"><b>Spiel ${j+1}</b>${n>1?`<button type="button" class="link" data-act="delleg" data-id="${i}" data-j="${j}">Spiel entfernen</button>`:""}</div>${fld("Spiel (Team 1 – Team 2)",`legs.${j}.match`,l.match)}
+${ps.map((p,k)=>`<div class="pick"><label>Auswahl ${k+1}<select data-pick="${j}.${k}"><option value="">Bitte wählen</option>${Object.entries(TIPS).map(([g,a])=>`<optgroup label="${g}">${a.map(t=>`<option ${!p.own&&p.v===t?"selected":""}>${t}</option>`).join("")}</optgroup>`).join("")}<option value="own" ${p.own?"selected":""}>Eigener Tipp …</option></select></label>${ps.length>1?`<button type="button" data-act="delpick" data-id="${i}" data-j="${j}" data-n="${k}" aria-label="Auswahl ${k+1} entfernen">✕</button>`:""}</div>${p.own?`<label>Eigener Tipp<input data-own="${j}.${k}" value="${esc(p.v)}"></label>`:""}`).join("")}
+<div class="row"><button type="button" data-act="addpick" data-id="${i}" data-j="${j}">+ Auswahl zu diesem Spiel</button></div>
+${fld(ps.length>1?"Quote für dieses Spiel (alle Auswahlen zusammen)":"Quote","legs."+j+".odds",l.odds,"text",dec)}</div>`}
 const draftOf=i=>i==="edit"?edit:drafts[+i];
 function setField(f,k,v){const el=f.querySelector(`[data-k="${k}"]`);if(el)el.value=v}
 function comboOdds(b){const q=b.legs.map(l=>num(l.odds));return q.every(x=>x>1)?+q.reduce((a,x)=>a*x,1).toFixed(2):""}
@@ -151,7 +160,7 @@ busy="";render()}
 const kpi=(l,v,c="",s="")=>`<div class="card" style="gap:2px"><span class="mut">${l}</span><span class="big ${c}">${v}</span><span class="mut">${s}</span></div>`;
 const fld=(l,k,v,t="text",extra="")=>`<label>${l}<input data-k="${k}" type="${t}" value="${esc(v)}" ${extra}></label>`;
 const dec='inputmode="decimal"';
-function form(b,i){return`<form class="card" data-form="${i}"><h3>${i==="edit"?"Wette bearbeiten":"Erkannte Wette prüfen"}</h3>${b.dateMissing?'<div class="warn">Kein Abgabezeitpunkt im Bild erkannt. Bitte das Datum prüfen.</div>':""}
+function form(b,i){return`<form class="card" data-form="${i}"><h3>${i==="edit"?"Wette bearbeiten":"Wette prüfen"}</h3>${b.dateMissing?'<div class="warn">Kein Abgabezeitpunkt im Bild erkannt. Bitte das Datum prüfen.</div>':""}
 <div class="grid">${fld("Wann","date",b.date,"datetime-local")}${fld("Bei wem (Anbieter)","bookie",b.bookie)}${fld("Sportart","sport",b.sport)}${fld("Wettbewerb","league",b.league)}</div>
 <b>${b.legs.length>1?`Kombiwette mit ${b.legs.length} Spielen`:"Einzelwette"}</b>
 ${b.legs.map((l,j)=>legRow(l,j,i,b.legs.length)).join("")}
@@ -160,7 +169,7 @@ ${b.legs.map((l,j)=>legRow(l,j,i,b.legs.length)).join("")}
 ${b.raw?`<details><summary>Erkannter Text</summary><div class="pre mut">${esc(b.raw)}</div></details>`:""}<div class="row"><button class="pri">Speichern</button><button type="button" data-act="cancel" data-id="${i}">Verwerfen</button><span class="n" role="alert"></span></div></form>`}
 function slip(b){const o=num(b.odds),st=num(b.stake),v=violations(b),p=profit(b),all=list().filter(x=>x.id!==b.id),sp=stats(all.filter(x=>x.sport===b.sport)),bd=stats(all.filter(x=>band(num(x.odds))===band(o)));
 return`<article class="card"><div class="row sp"><span class="mut">${esc(new Date(b.date).toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"}))} · ${esc(b.bookie||"Anbieter unbekannt")} · ${esc(b.sport)} ${esc(b.league)}</span><span class="row"><span class="tag">${(b.legs||[]).length>1?"Kombi "+b.legs.length+"er":"Einzel"}</span><span class="tag">${STAT[b.status]||""}</span></span></div>
-${(b.legs||[]).map(l=>`<div class="slip"><b>${esc(l.match)}</b><span>${esc(l.market)}: ${esc(l.pick)}${num(l.odds)?" @ "+od(l.odds):""}</span></div>`).join("")}
+${(b.legs||[]).map(l=>`<div class="slip"><b>${esc(l.match)}</b><span>${String(l.pick||"").split(" + ").map(esc).join("<br>")}</span>${num(l.odds)?`<span class="mut">Quote ${od(l.odds)}</span>`:""}</div>`).join("")}
 <div class="row sp slip"><span>Quote <b class="big">${od(o)}</b></span><span>Einsatz <b>${eur(st)}</b></span><span>${b.status==="open"?"Mögliche Auszahlung <b>"+eur(num(b.payout))+"</b>":"Ergebnis <b class='"+(p>=0?"p":"n")+"'>"+seur(p)+"</b>"}</span></div>
 <details><summary>Fakten zur Wette</summary><div class="mut">Die Quote entspricht ${o>1?pct(100/o):"–"} Wahrscheinlichkeit (inklusive Marge des Anbieters). So oft musst du bei dieser Quote mindestens treffen, um ohne Verlust zu bleiben${num(b.payout)>st&&st?": real nach Auszahlung "+pct(st/num(b.payout)*100):""}.<br>Einsatz: ${bank()>0?pct(st/bank()*100)+" deiner Bankroll":"–"}.<br>Deine Bilanz ${esc(b.sport)}: ${sp.n?`${sp.w} gewonnen, ${sp.l} verloren, ${seur(sp.p)}`:"noch keine"}.<br>Deine Bilanz Quoten ${band(o)}: ${bd.n?`${bd.w} gewonnen, ${bd.l} verloren, ${seur(bd.p)}`:"noch keine"}.</div></details>
 ${v.length?`<div class="warn">${v.map(esc).join("<br>")}</div>`:""}
@@ -173,7 +182,7 @@ home(){const a=list(),s=stats(a),open=a.filter(b=>b.status==="open"),os=sum(open
 return`<div class="grid">${kpi("Bankroll",eur(bank()),"",`${eur(os)} in offenen Wetten`)}${kpi("Gewinn / Verlust",seur(s.p),s.p<0?"n":"p",`${s.n} abgerechnet`)}${kpi("ROI",pct(s.roi),s.roi<0?"n":"p","Gewinn je Einsatz")}${kpi("Trefferquote",pct(s.hit),"",`Ø Quote ${od(s.odds)}`)}</div>
 <section class="card"><h3>Bankroll-Verlauf</h3>${line(a)}<span class="mut">Größter Rückgang vom Höchststand: ${eur(dd)}. Ein- und Auszahlungen sind im Startwert verrechnet.</span></section>
 <div class="two">${bars("Nach Sportart",a,b=>b.sport)}${bars("Nach Anbieter",a,b=>b.bookie)}${bars("Nach Quotenbereich",a,b=>band(num(b.odds)))}${bars("Einzel oder Kombi",a,b=>(b.legs||[]).length>1?"Kombi":"Einzel")}</div>`},
-add(){return`<label id="drop" for="file"><b>Screenshot deiner Wette auswählen</b><br><span class="mut">Die Erkennung macht Fehler. Prüfe jedes Feld vor dem Speichern.</span></label><input type="file" id="file" accept="image/*" hidden><div class="row"><button data-act="manual">Von Hand eintragen</button><span>${esc(busy)}</span></div>${drafts.map(form).join("")}`},
+add(){return`<label id="drop" for="file"><b>Screenshot deiner Wette auswählen</b><br><span class="mut">Die Erkennung macht Fehler. Prüfe jedes Feld vor dem Speichern.</span></label><input type="file" id="file" accept="image/*" hidden><button class="pri" data-act="clip">Aus Zwischenablage einfügen</button><div class="row"><button data-act="manual">Von Hand eintragen</button><span>${esc(busy)}</span></div>${drafts.map(form).join("")}`},
 bets(){const a=list().reverse().filter(b=>filter==="all"||b.status===filter);return`${edit?form(edit,"edit"):""}<div class="row"><select id="filter" style="width:auto" aria-label="Status filtern"><option value="all">Alle Wetten</option>${Object.entries(STAT).map(([k,v])=>`<option value="${k}" ${filter===k?"selected":""}>${v}</option>`).join("")}</select>${dl?'<button data-act="csv">Als CSV speichern</button>':""}</div>${a.map(slip).join("")||'<p class="mut">Keine Wetten. Trage unter „Neue Wette“ deine erste ein.</p>'}`},
 money(){const u=Math.max(0,bank())*S.unit/100,l=limits();const meter=(t,v,m)=>`<div><div class="row sp"><span>${t}</span><span>${eur(v)} von ${eur(num(m))}</span></div><progress style="width:100%" max="${num(m)||1}" value="${Math.min(v,num(m))}"></progress></div>`;
 return`<section class="card"><h3>Datensicherung</h3><span class="mut">Deine Daten liegen nur in diesem Browser. Sichere sie regelmäßig.</span><div class="row"><button data-act="backup">Sicherung speichern</button><label>Sicherung laden<input type="file" id="restore" accept=".json"></label></div></section><div class="grid">${kpi("Bankroll",eur(bank()))}${kpi("1 Einheit",eur(u),"",pct(num(S.unit))+" der Bankroll")}</div>
@@ -189,7 +198,9 @@ $("#view").innerHTML=VIEWS[tab]()}
 document.addEventListener("click",async e=>{const t=e.target.closest("button");if(!t)return;if(t.dataset.tab){tab=t.dataset.tab;msg="";return render()}const{act,id}=t.dataset;if(!act)return;const b=bets.find(x=>x.id===id);
 if(act!=="del")confirmDel=null;
 if(act==="addleg"||act==="delleg"){const d=draftOf(id);if(act==="addleg")d.legs.push({match:"",market:"",pick:"",odds:""});else d.legs.splice(+t.dataset.j,1);d.odds=comboOdds(d);d.payout=""}
+if(act==="addpick"||act==="delpick"){const ps=picksOf(draftOf(id).legs[t.dataset.j]);if(act==="addpick")ps.push({v:"",own:false});else ps.splice(+t.dataset.n,1)}
 if(act==="backup")dl.save({filename:"wettbuch-sicherung.json",data:JSON.stringify({S,bets})});
+if(act==="clip"){try{for(const it of await navigator.clipboard.read()){const type=it.types.find(x=>x.startsWith("image/"));if(type)return readShot(await it.getType(type))}msg="In der Zwischenablage ist kein Bild. Kopiere zuerst den Screenshot."}catch(e){msg="Zugriff auf die Zwischenablage nicht möglich. Erlaube das Einfügen oder wähle den Screenshot aus."}}
 if(act==="manual")drafts.push(blank());
 if(act==="cancel"){if(id==="edit")edit=null;else drafts.splice(+id,1)}
 if((act==="won"||act==="lost")&&b)saveBet({...b,status:act});
@@ -203,10 +214,10 @@ render()});
 document.addEventListener("submit",e=>{e.preventDefault();const f=e.target,i=f.dataset.form,b=structuredClone(i==="edit"?edit:drafts[+i]);f.querySelectorAll("[data-k]").forEach(el=>{const p=el.dataset.k.split(".");if(p.length===3)b.legs[p[1]][p[2]]=el.value;else b[p[0]]=el.value});
 for(const k of["odds","stake","payout","cashout"])b[k]=num(b[k]);
 if(b.odds<=1||b.stake<=0||!b.date){f.querySelector("[role=alert]").textContent="Bitte Datum, Quote über 1 und Einsatz eintragen.";return}
-if(!b.payout)b.payout=+(b.odds*b.stake).toFixed(2);delete b.dateMissing;delete b.raw;b.legs.forEach(l=>delete l.own);if(i==="edit")edit=null;else drafts.splice(+i,1);saveBet(b);if(!drafts.length)tab="bets";render()});
-document.addEventListener("change",e=>{const t=e.target;if(t.dataset.pick===undefined)return;const i=t.closest("[data-form]").dataset.form,j=+t.dataset.pick,l=draftOf(i).legs[j];l.own=t.value==="own";l.pick=l.own?"":t.value;l.market=l.own?"":Object.keys(TIPS).find(g=>TIPS[g].includes(t.value))||"";render()});
+if(!b.payout)b.payout=+(b.odds*b.stake).toFixed(2);delete b.dateMissing;delete b.raw;b.legs.forEach(l=>{if(l.picks){const v=l.picks.map(p=>p.v.trim()).filter(Boolean);l.pick=v.join(" + ");l.market=v.length===1?Object.keys(TIPS).find(g=>TIPS[g].includes(v[0]))||"":"";delete l.picks}delete l.own});if(i==="edit")edit=null;else drafts.splice(+i,1);saveBet(b);if(!drafts.length)tab="bets";render()});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset.pick===undefined)return;const i=t.closest("[data-form]").dataset.form,[j,k]=t.dataset.pick.split("."),p=draftOf(i).legs[j].picks[k];p.own=t.value==="own";p.v=p.own?"":t.value;render()});
 document.addEventListener("input",e=>{const t=e.target;if(t.dataset.c){calc[t.dataset.c]=t.value;$("#calc").innerHTML=calcOut();return}
-const f=t.closest("[data-form]");if(f&&t.dataset.k){const o=f.dataset.form==="edit"?edit:drafts[+f.dataset.form],p=t.dataset.k.split(".");if(p.length===3)o.legs[p[1]][p[2]]=t.value;else o[p[0]]=t.value;
+const f=t.closest("[data-form]");if(f&&t.dataset.own){const[j,k]=t.dataset.own.split(".");draftOf(f.dataset.form).legs[j].picks[k].v=t.value;return}if(f&&t.dataset.k){const o=f.dataset.form==="edit"?edit:drafts[+f.dataset.form],p=t.dataset.k.split(".");if(p.length===3)o.legs[p[1]][p[2]]=t.value;else o[p[0]]=t.value;
 if(p[2]==="odds"){const q=comboOdds(o);if(q){o.odds=q;setField(f,"odds",q)}}
 if(p[2]==="odds"||p[0]==="odds"||p[0]==="stake"){o.payout="";setField(f,"payout","")}}});
 document.addEventListener("change",e=>{const t=e.target;if(t.id==="restore"&&t.files[0])t.files[0].text().then(x=>{const d=JSON.parse(x);if(!Array.isArray(d.bets))throw 0;S={...DEF,...d.S};bets=d.bets;demo=!bets.length;saveLocal();msg="Sicherung geladen."}).catch(()=>{msg="Diese Datei ist keine Wettbuch-Sicherung."}).then(render);if(t.id==="file")readShot(t.files[0]);if(t.id==="filter"){filter=t.value;render()}if(t.dataset.s){S[t.dataset.s]=num(t.value);saveS();setTimeout(()=>{const a=document.activeElement?.id;render();if(a)document.getElementById(a)?.focus()})}});
