@@ -181,7 +181,7 @@ const TEAMS={"Bundesliga":["FC Bayern München","Borussia Dortmund","RB Leipzig"
 "La Liga":["Deportivo Alavés","Athletic Bilbao","Atlético Madrid","FC Barcelona","Celta Vigo","Deportivo La Coruña","Elche","Espanyol Barcelona","FC Getafe","Levante","FC Málaga","CA Osasuna","Racing Santander","Rayo Vallecano","Real Betis","Real Madrid","Real Sociedad","FC Sevilla","FC Valencia","FC Villarreal"],
 "Serie A":["Atalanta Bergamo","FC Bologna","Cagliari","Como 1907","AC Florenz","Frosinone","FC Genua","Inter Mailand","Juventus Turin","Lazio Rom","US Lecce","AC Mailand","AC Monza","SSC Neapel","FC Parma","AS Rom","US Sassuolo","FC Turin","Udinese","Venezia FC"],
 "Ligue 1":["Angers SCO","AJ Auxerre","Stade Brest","Le Havre AC","Le Mans FC","RC Lens","OSC Lille","FC Lorient","Olympique Lyon","Olympique Marseille","AS Monaco","OGC Nizza","Paris FC","Paris Saint-Germain","Stade Rennes","RC Strasbourg","FC Toulouse","ES Troyes"]};
-Object.assign(TEAMS,{"Champions League": ["AEK Athen", "AS Rom", "Arsenal", "Aston Villa", "Atlético Madrid", "Bodø/Glimt", "Borussia Dortmund", "Club Brügge", "Como 1907", "FC Barcelona", "FC Bayern München", "FC Porto", "FC Villarreal", "Fenerbahçe", "Feyenoord", "Galatasaray", "Inter Mailand", "LASK", "Liverpool", "Manchester City", "Manchester United", "OSC Lille", "PSV Eindhoven", "Paris Saint-Germain", "RB Leipzig", "RC Lens", "Real Betis", "Real Madrid", "SSC Neapel", "Sabah FC", "Schachtar Donezk", "Slavia Prag", "Slovan Bratislava", "Sporting CP", "VfB Stuttgart", "Viking FK"], "Europa League": ["AC Mailand", "AFC Bournemouth", "AZ Alkmaar", "Ararat-Armenia", "Bayer Leverkusen", "Benfica Lissabon", "Beşiktaş", "Celje", "Celta Vigo", "Celtic", "Crystal Palace", "Dinamo Zagreb", "Ferencváros", "Hapoel Be'er Sheva", "Jagiellonia Białystok", "Juventus Turin", "Lech Poznań", "Levski Sofia", "Lillestrøm", "NEC Nijmegen", "OFI Kreta", "Olympiakos Piräus", "Olympique Lyon", "Olympique Marseille", "Omonia Nikosia", "RB Salzburg", "RSC Anderlecht", "Real Sociedad", "Sparta Prag", "Stade Rennes", "Sturm Graz", "Sunderland", "TSG Hoffenheim", "Torreense", "Union Saint-Gilloise", "Viktoria Pilsen"], "Conference League": ["AGF Aarhus", "AS Monaco", "Ajax Amsterdam", "Atalanta Bergamo", "Borac Banja Luka", "Brann Bergen", "Brighton & Hove Albion", "Egnatia", "FC Getafe", "FC Kopenhagen", "FC Lugano", "FC Midtjylland", "FC Nordsjælland", "FC Thun", "FC Twente", "Hajduk Split", "Heart of Midlothian", "Iberia 1999", "Inter Club d'Escaldes", "Jablonec", "KAA Gent", "Kairat Almaty", "Kauno Žalgiris", "KuPS Kuopio", "Lincoln Red Imps", "Mjällby AIF", "Pafos FC", "Panathinaikos", "Riga FC", "Roter Stern Belgrad", "SC Freiburg", "Sint-Truiden", "Sporting Braga", "Trabzonspor", "Universitatea Craiova", "ZSKA Sofia"]});
+Object.assign(TEAMS,{"Champions League": ["AEK Athen", "AS Rom", "Arsenal", "Aston Villa", "Atlético Madrid", "Bodø/Glimt", "Borussia Dortmund", "Club Brügge", "Como 1907", "FC Barcelona", "FC Bayern München", "FC Porto", "FC Villarreal", "Fenerbahçe", "Feyenoord", "Galatasaray", "Inter Mailand", "LASK", "Liverpool", "Manchester City", "Manchester United", "OSC Lille", "PSV Eindhoven", "Paris Saint-Germain", "RB Leipzig", "RC Lens", "Real Betis", "Real Madrid", "SSC Neapel", "Sabah FC", "Schachtar Donezk", "Slavia Prag", "Slovan Bratislava", "Sporting Lissabon", "VfB Stuttgart", "Viking FK"], "Europa League": ["AC Mailand", "AFC Bournemouth", "AZ Alkmaar", "Ararat-Armenia", "Bayer Leverkusen", "Benfica Lissabon", "Beşiktaş", "Celje", "Celta Vigo", "Celtic", "Crystal Palace", "Dinamo Zagreb", "Ferencváros", "Hapoel Be'er Sheva", "Jagiellonia Białystok", "Juventus Turin", "Lech Poznań", "Levski Sofia", "Lillestrøm", "NEC Nijmegen", "OFI Kreta", "Olympiakos Piräus", "Olympique Lyon", "Olympique Marseille", "Omonia Nikosia", "RB Salzburg", "RSC Anderlecht", "Real Sociedad", "Sparta Prag", "Stade Rennes", "Sturm Graz", "Sunderland", "TSG Hoffenheim", "Torreense", "Union Saint-Gilloise", "Viktoria Pilsen"], "Conference League": ["AGF Aarhus", "AS Monaco", "Ajax Amsterdam", "Atalanta Bergamo", "Borac Banja Luka", "Brann Bergen", "Brighton & Hove Albion", "Egnatia", "FC Getafe", "FC Kopenhagen", "FC Lugano", "FC Midtjylland", "FC Nordsjælland", "FC Thun", "FC Twente", "Hajduk Split", "Heart of Midlothian", "Iberia 1999", "Inter Club d'Escaldes", "Jablonec", "KAA Gent", "Kairat Almaty", "Kauno Žalgiris", "KuPS Kuopio", "Lincoln Red Imps", "Mjällby AIF", "Pafos FC", "Panathinaikos", "Riga FC", "Roter Stern Belgrad", "SC Freiburg", "Sint-Truiden", "Sporting Braga", "Trabzonspor", "Universitatea Craiova", "ZSKA Sofia"]});
 function teamField(j,k,l,b){const v=teamPart(l.match,k),label=k?"Team / Spieler 2":"Team / Spieler 1",lg=l.league??b.league,base=b.sport==="Fußball"&&TEAMS[lg];
 if(!base)return[fld(label,`team.${j}.${k}`,v,"text",`data-team="${j}.${k}"`),""];
 const learned=[...new Set(bets.flatMap(x=>(x.legs||[]).filter(g=>(g.league??x.league)===lg).flatMap(g=>[teamPart(g.match,0),teamPart(g.match,1)])).filter(Boolean))].filter(t=>!base.includes(t)),all=[...base,...learned].sort((x,y)=>x.localeCompare(y,"de")),own=l["own"+k]||(v&&!all.includes(v));
@@ -191,6 +191,7 @@ const draftOf=i=>i==="edit"?edit:drafts[+i];
 function setField(f,k,v){const el=f.querySelector(`[data-k="${k}"]`);if(el)el.value=v}
 function comboOdds(b){const q=b.legs.map(l=>num(l.odds));return q.every(x=>x>1)?+q.reduce((a,x)=>a*x,1).toFixed(2):""}
 /* Kostenlose Texterkennung (Tesseract) */
+TIPS["Team-Tore gesamt"]=[1,2].flatMap(t=>[...half,"4,5"].flatMap(n=>[`Team ${t} Über ${n} Tore`,`Team ${t} Unter ${n} Tore`]));
 TIPS["Doppelte Chance"]=["Team 1 oder Unentschieden","Team 2 oder Unentschieden","Team 1 oder Team 2"];
 const MONTHS=["jan","feb","mär","apr","mai","jun","jul","aug","sep","okt","nov","dez"];
 const club=n=>n.replace(/^[|\[(\s]+|[|\])\s]+$/g,"").replace(/(\p{Ll})(\p{Lu}{2,})/gu,"$1 $2").replace(/^(FC|SC|SV|VfB|VfL|TSG|FSV|RB)(?=\p{Lu}\p{Ll})/u,"$1 ").replace(/\bSt\.(?=\p{L})/gu,"St. ");
@@ -199,11 +200,23 @@ function resolveTeam(raw){const n=normT(raw.replace(/\.{2,}|…/g,"")),cut=/\.{2
 for(const [lg,list] of Object.entries(TEAMS))for(const t of list){const tn=normT(t);if(n===tn||n.startsWith(tn+" ")||(tn.length>=6&&n.startsWith(tn))||(cut&&n.length>=6&&tn.startsWith(n)))return t}
 return raw}
 const leagueOfTeam=t=>Object.keys(TEAMS).find(k=>TEAMS[k].includes(t))||"";
-function gameOf(l){if(/^ref\b|\d:\d\d|doppelte|anzahl|handicap|gesamt|einsatz|gewinn|über|unter|oder/i.test(l))return null;
-const m=l.match(/^(.*\p{L}.*?)\s+(?:[\dO]{1,2}\s*[-–—=]\s*[\dO]{1,2}|[-–—]|vs\.?)\s+(.*\p{L}{3,}.*)$/u);return m?[resolveTeam(club(m[1])),resolveTeam(club(m[2]))]:null}
-function tipOf(line,[home,away]){let m;
-if(m=line.match(/(über|unter)\s*(\d)[,.]5/i))if(/anzahl tore|^(über|unter)|tore (über|unter)|gesamt/i.test(line))return`${m[1][0].toUpperCase()+m[1].slice(1).toLowerCase()} ${m[2]},5 Tore`;
-if(m=line.match(/doppelte chance\s+(.+)/i)){const t=m[1].toLowerCase(),has=n=>n.toLowerCase().split(/\s+/).some(w=>w.length>2&&t.includes(w)),h=has(home),a=has(away),x=t.includes("unentschieden");if(x&&h&&!a)return"Team 1 oder Unentschieden";if(x&&a&&!h)return"Team 2 oder Unentschieden";if(h&&a&&!x)return"Team 1 oder Team 2"}
+const loz=x=>String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
+const cap=x=>x[0].toUpperCase()+x.slice(1).toLowerCase();
+const STARTS=/^(anzahl|handicap|doppelte|doppelchance|beide|sieger|ergebnis|1x2|spielausgang|wer |halbzeit|ecken|karten|tore?\b|torsch|torj|über|unter|asiat|exakt|richtig)/i;
+function teamsInLine(line){const h=loz(line.replace(/\d/g," "));if(h.length<8)return null;const all=[...new Set(Object.values(TEAMS).flat())],f=[];
+for(const t of all){const k=loz(t.replace(/\d/g,""));if(k.length>=5){const i=h.indexOf(k);if(i>=0)f.push([i,k.length,t])}}
+f.sort((a,b)=>b[1]-a[1]);const p=[];for(const x of f)if(!p.some(y=>x[0]<y[0]+y[1]&&y[0]<x[0]+x[1]))p.push(x);
+if(p.length<2)return null;p.sort((a,b)=>a[0]-b[0]);return[p[0][2],p[1][2]]}
+function leagueForGame(a,b){const both=Object.keys(TEAMS).filter(k=>TEAMS[k].includes(a)&&TEAMS[k].includes(b));return both[0]||leagueOfTeam(a)||leagueOfTeam(b)||""}
+function gameOf(l){l=l.replace(/\s+/g," ").trim();if(/^ref\b|\d:\d\d|doppelte|anzahl|handicap|gesamt|einsatz|gewinn|über|unter|oder/i.test(l)||STARTS.test(l))return null;
+const k=teamsInLine(l);if(k)return k;
+const m=l.match(/^(.*\p{L}.*?)\s+(?:[\dOo]{1,2}\s*[-–—=]\s*[\dOo]{1,2}|[-–—]|vs\.?)\s+(.*\p{L}{3,}.*)$/u);return m?[resolveTeam(club(m[1])),resolveTeam(club(m[2]))]:null}
+function sideOf(name,[home,away]){const n=loz(name);if(!n)return 0;const sc=t=>{const k=loz(t||"");if(!k)return 0;if(k.includes(n)||n.includes(k))return 2;return String(name).split(/\s+/).some(w=>w.length>2&&k.includes(loz(w)))?1:0};const a=sc(home),b=sc(away);return a>b?1:b>a?2:0}
+function tipOf(line,teams){let m;line=line.replace(/\s+/g," ").trim();const[home,away]=teams;
+if(m=line.match(/anzahl\s*tore\s*von\s+(.+?)\s+(über|unter)\s*(\d)[,.]5/i)){const s=sideOf(m[1],teams);if(s)return`Team ${s} ${cap(m[2])} ${m[3]},5 Tore`}
+if(m=line.match(/handicap\W+(.+?)\s+gewinnt\s+mit\s+(?:mindestens|min\.?)\s*(\d)\s*tor\w*\s*differenz\W*(ja|nein)\b/i)){const s=sideOf(m[1],teams),N=+m[2];if(s&&N>=1){return m[3].toLowerCase()==="ja"?`Team ${s} Handicap -${N-1},5`:`Team ${3-s} Handicap +${N-1},5`}}
+if(m=line.match(/(über|unter)\s*(\d)[,.]5/i))if(/anzahl tore|^(über|unter)|tore (über|unter)|gesamt/i.test(line)&&!/\bvon\b/i.test(line))return`${cap(m[1])} ${m[2]},5 Tore`;
+if(m=line.match(/doppelte chance\s+(.+)/i)){const t=m[1],x=/unentschieden/i.test(t),parts=t.split(/\s+oder\s+/i),sd=parts.map(p=>sideOf(p,teams)).filter(Boolean);if(x&&sd.length===1)return`Team ${sd[0]} oder Unentschieden`;if(!x&&sd.length===2&&sd[0]!==sd[1])return"Team 1 oder Team 2"}
 if(m=line.match(/beide.*treffen.*\b(ja|nein)\b/i))return`Beide Teams treffen: ${m[1].toLowerCase()==="ja"?"Ja":"Nein"}`;
 return line}
 function eventOf(l){const t=l.replace(/^[|\[(\s]+|[|\])\s]+$/g,"");const m=t.match(/^(.*\p{L}.*?)\s+(?:[\dO]{1,2}\s*[-–—:]\s*[\dO]{1,2}|\d{1,2}:\d{2}|[-–—]|vs\.?)\s+(.*\p{L}.*)$/u);return m?[club(m[1]),club(m[2])]:/\p{L}{3}/u.test(t)?[club(t)]:null}
@@ -217,24 +230,25 @@ b.stake=after(/einsatz/i);
 b.payout=after(/(m(ö|oe?)gliche[rs]?\s*(gewinn|auszahlung)|auszahlung|gewinn(?!t|en))/i);
 b.odds=after(/(gesamt\s*quote|quote)/i);
 /* Spiele mit ihren Auswahlen und Quoten */
-const marker=/^\D{0,3}\d{1,2}\.\d{1,2}\.?(?:\d{2,4})?(?:\s*[,|-]?\s*\d{1,2}:\d{2})?(?:\s+\S{1,3}){0,2}$/,end=/gesamt\s*quote|^einsatz|^ref\b/i;
-
+const isMarker=l=>{const m=l.match(/^\D{0,3}(\d{2})\.?(\d{2})\.?(?:\d{2,4})?(?:\s*[,|-]?\s*\d{1,2}:\d{2})?(?:\s+\S{1,3}){0,2}$/);return!!m&&+m[1]>=1&&+m[1]<=31&&+m[2]>=1&&+m[2]<=12},end=/gesamt\s*quote|^einsatz|^ref\b/i;
 const games=[];let g=null,wait=false;
-for(const line of lines){if(end.test(line))break;
-if(marker.test(line)){wait=true;g=null;continue}
-let teams=null;
-if(wait){teams=eventOf(line);wait=false}else teams=gameOf(line);
-if(teams){g={teams,picks:[],odds:""};games.push(g);continue}
+for(let i=0;i<lines.length;i++){const line=lines[i];if(end.test(line))break;
+if(isMarker(line)){wait=true;g=null;continue}
+let teams=gameOf(line);
+if(!teams&&/\d\s*[-–—=]\s*\d\s*$/.test(line)&&lines[i+1]){const t2=gameOf(line+" "+lines[i+1]);if(t2){teams=t2;i++}}
+if(!teams&&wait)teams=eventOf(line);
+if(teams){wait=false;g={teams,raw:[],odds:""};games.push(g);continue}
 if(!g)continue;let l=line;const o=l.match(/(?:^|\s)(\d{1,3},\d{2})\W*$/);if(o){if(!g.odds)g.odds=dec(o[1]);l=l.slice(0,o.index).trim()}
 l=l.replace(/^(?:[^\p{L}\d]+|[eo0]\s)\s*/u,"").trim();
-if(/\p{L}{3}/u.test(l)&&!/^(my\s*)?match$|^(gewonnen|verloren|offen|live|quote)\b/i.test(l))g.picks.push(tipOf(l,g.teams))}
-if(games.length)b.legs=games.map(g=>({match:g.teams.join(" – "),market:"",pick:g.picks.join(" + "),odds:g.odds,league:leagueOfTeam(g.teams[0])||leagueOfTeam(g.teams[1])||""}));
+if(/\p{L}{3}/u.test(l)&&!/^\W*[a-z]{0,3}match$|^(gewonnen|verloren|offen|live|quote)\b/i.test(l)){if(STARTS.test(l)||!g.raw.length)g.raw.push(l);else g.raw[g.raw.length-1]+=" "+l}}
+games.forEach(g=>g.picks=g.raw.map(x=>tipOf(x,g.teams)));
+if(games.length)b.legs=games.map(g=>({match:g.teams.join(" – "),market:"",pick:g.picks.join(" + "),odds:g.odds,league:leagueForGame(g.teams[0],g.teams[1])}));
 if(!b.odds&&games.length===1)b.odds=games[0].odds;
 b.sport=/180|checkout|\blegs?\b|darts/i.test(all)?"Darts":/\bs(a|ä)tz|aufschlag|tie.?break|tennis/i.test(all)?"Tennis":/handball/i.test(all)?"Handball":/basketball|rebounds|\bnba\b/i.test(all)?"Basketball":/eishockey|drittel|\bpuck/i.test(all)?"Eishockey":/\btore?\b|doppelte chance|ecken|karten/i.test(all)?"Fußball":"";
 /* Datum: "13:06 - 28 November 2026" oder "28.11.2026 13:06" */
 const p=x=>String(x).padStart(2,"0");let when=null,d;
 if(d=all.match(/(\d{1,2}):(\d{2})\s*[-–—]?\s*(\d{1,2})\.?\s+(\p{L}{3,})\s+(\d{4})/u)){const mo=MONTHS.indexOf(d[4].slice(0,3).toLowerCase())+1;if(mo)when=`${d[5]}-${p(mo)}-${p(d[3])}T${p(d[1])}:${d[2]}`}
-if(!when&&(d=all.match(/(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})?(?:\D{0,6}?(\d{1,2}):(\d{2}))?/))&&+d[1]<=31&&+d[2]>=1&&+d[2]<=12){const y=d[3]?(d[3].length===2?"20"+d[3]:d[3]):new Date().getFullYear();when=`${y}-${p(d[2])}-${p(d[1])}T${p(d[4]||12)}:${d[5]||"00"}`}
+if(!when&&(d=all.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\D{0,6}?(\d{1,2}):(\d{2}))?/))&&+d[1]<=31&&+d[2]>=1&&+d[2]<=12){const y=d[3];when=`${y}-${p(d[2])}-${p(d[1])}T${p(d[4]||12)}:${d[5]||"00"}`}
 b.dateMissing=!when;if(when)b.date=when;
 b.bookie=[["Tipico","tipico"],["Winamax","winamax"],["Neobet","neo\\.?\\s?bet"],["Betano","betano"],["Bet365","bet\\s?365"]].find(([n,r])=>new RegExp(r,"i").test(all))?.[0]||"";
 b.status=/cash\s*-?out (erfolgt|ausgezahlt)|ausgecasht/i.test(all)?"cashout":/\bverloren\b/i.test(all)?"lost":/\bgewonnen\b/i.test(all)?"won":/storniert/i.test(all)?"void":"open";
