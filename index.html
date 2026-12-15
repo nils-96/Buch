@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
 <title>Wettbuch</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -66,7 +66,7 @@ summary{cursor:pointer;padding:6px 0}
 
 :root{--bg:#f3f5fa;--line:#e6eaf3;--acc:#3b6bff}
 body{background:linear-gradient(180deg,#eaf0ff 0,var(--bg) 260px) no-repeat,var(--bg)}
-h1{font-size:24px;font-weight:800}h1 span{display:none}
+h1{font-size:24px;font-weight:800}h1 span:not(.logo){display:none}
 .card{border-radius:24px;padding:18px;box-shadow:0 1px 2px #17203a0a,0 10px 30px #17203a0d}
 .grid>.card{gap:4px}.grid>.card .big{font-size:26px;font-weight:800;letter-spacing:-.02em}
 .card h3{font-size:15px;font-weight:700}
@@ -96,10 +96,48 @@ details.bet>summary{list-style:none;display:flex;align-items:center;gap:12px;pad
 .bd{padding:0 14px 14px 68px;display:flex;flex-direction:column;gap:10px}
 .leg{display:flex;flex-direction:column;gap:1px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}.leg .mut{font-size:13px}
 .facts{font-size:13px}button.danger{background:var(--neg);color:#fff;border-color:var(--neg)}
+/* v20 Design */
+:root{--bg:#f1f4fb;--acc:#3d63ff;--ink:#0f1633}
+body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(900px 380px at 100% -80px,#dfe7ff 0,transparent 70%),radial-gradient(700px 320px at -10% 140px,#e8f6ee 0,transparent 70%),var(--bg);background-attachment:fixed}
+h1,h2,h3,.big,.hv,.hstats b,.br b,.sumline b{font-family:Manrope,Inter,system-ui,sans-serif}
+h1{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:800;letter-spacing:-.03em}
+.logo{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,#5b82ff,#2a3fd6 60%,#16c784);box-shadow:0 6px 14px #2a3fd655;position:relative;flex:0 0 30px}
+.logo:after{content:"";position:absolute;left:8px;right:8px;bottom:8px;height:10px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:skewX(-20deg);border-radius:0 0 0 3px}
+#store{font-size:11px}
+.hero{border-radius:28px;padding:22px 20px 18px;color:#fff;display:flex;flex-direction:column;gap:6px;background:radial-gradient(420px 220px at 90% -30%,#5f7dff88 0,transparent 70%),radial-gradient(300px 200px at -10% 120%,#16c78466 0,transparent 70%),linear-gradient(160deg,#16205a,#0d1233);box-shadow:0 18px 40px #16205a44;overflow:hidden}
+.hero .lbl{font-size:13px;opacity:.7;letter-spacing:.06em;text-transform:uppercase}
+.hv{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pill{align-self:flex-start;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.pill.up{background:#16c78426;color:#7ff0bd}.pill.down{background:#ff5d6c26;color:#ffa3ab}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;padding-top:14px;border-top:1px solid #ffffff22}
+.hstats div{display:flex;flex-direction:column;gap:2px;min-width:0}.hstats div+div{padding-left:12px;border-left:1px solid #ffffff1c}
+.hstats b{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.hstats span{font-size:12px;opacity:.65}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.d{font-style:normal;width:28px;height:28px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff}
+.d.won{background:linear-gradient(135deg,#27c48a,#12805c)}.d.lost{background:linear-gradient(135deg,#ff7a85,#d33f49)}
+.orow{display:flex;justify-content:space-between;gap:12px;align-items:center;padding-top:10px;border-top:1px solid var(--line)}.orow>div{display:flex;flex-direction:column;min-width:0}
+button.link2{border:0;background:none;color:var(--acc);font-weight:700;padding:0;min-height:0}
+.card{background:#ffffffe6}.card h3{font-size:16px;font-weight:800;letter-spacing:-.01em}
+/* Statusleiste: nichts scheint darunter durch */
+body{padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+body:before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:#f1f4fbf2;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);z-index:40}
+@media (display-mode:standalone){body{padding-top:calc(max(env(safe-area-inset-top,0px),47px) + 10px)}body:before{height:max(env(safe-area-inset-top,0px),47px)}}
+/* Wetten: zwei Reihen, nichts überlappt */
+details.bet>summary{display:grid;grid-template-columns:42px minmax(0,1fr) auto;column-gap:12px;row-gap:10px;align-items:start;padding:14px}
+.badge{grid-row:1;grid-column:1}.bt{grid-column:2;min-width:0}.br{grid-column:3;max-width:120px;min-width:0;align-items:flex-end}
+.bm{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--line)}
+.bm>.mut{font-size:12px;min-width:0;overflow-wrap:anywhere;line-height:1.35}.chip{margin:0;white-space:nowrap;flex:0 0 auto}
+.br b{white-space:nowrap;font-size:16px}
+.bd{padding:0 14px 14px 14px}
+.bar>span:first-child{min-width:0;overflow-wrap:anywhere;line-height:1.25}
+.bar{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto}
+.day{padding-top:14px}
+nav{background:#ffffffee}nav button[aria-selected=true]{background:linear-gradient(135deg,#4f7bff,#2f4bea);box-shadow:0 6px 14px #2f4bea55}
+button.pri{background:linear-gradient(135deg,#4f7bff,#2f4bea)}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;700&display=swap">
 <main>
-<header class="row sp"><h1>Wettbuch <span class="mut" style="font-size:12px">v11</span></h1><span class="mut" id="store">Lade …</span></header>
+<header class="row sp"><h1><span class="logo" aria-hidden="true"></span>Wettbuch</h1><span class="mut" id="store">Lade …</span></header>
 <nav id="nav" role="tablist"></nav>
 <div id="alerts"></div>
 <div id="view" style="display:flex;flex-direction:column;gap:14px"></div>
@@ -170,22 +208,23 @@ const generic=(v,l)=>allTips().find(t=>spec(t,l)===v)||v;
 function setMatch(l,m){const g=(l.picks||[]).map(p=>p.own?null:generic(p.v,l));l.match=m;(l.picks||[]).forEach((p,k)=>{if(g[k]!==null)p.v=spec(g[k],l)})}
 const picksOf=l=>l.picks??=String(l.pick||"").split(" + ").map(v=>{v=spec(v,l);return{v,own:!!v&&!allTips().some(t=>spec(t,l)===v)}});
 function legRow(l,j,i,n){const ps=picksOf(l);
-return`<div class="slip"><div class="row sp"><b>Spiel ${j+1}</b>${n>1?`<button type="button" class="link" data-act="delleg" data-id="${i}" data-j="${j}">Spiel entfernen</button>`:""}</div><label>Wettbewerb<select data-leagueleg="${j}"><option value="">Bitte wählen</option>${[...new Set([...LEAGUES,l.league??draftOf(i).league].filter(Boolean))].map(x=>`<option ${x===(l.league??draftOf(i).league)?"selected":""}>${esc(x)}</option>`).join("")}</select></label>${(()=>{const b=draftOf(i),t0=teamField(j,0,l,b),t1=teamField(j,1,l,b);return`<div class="grid">${t0[0]}${t1[0]}</div>${t0[1]}${t1[1]}`})()}
+return`<div class="slip"><div class="row sp"><b>Spiel ${j+1}</b>${n>1?`<button type="button" class="link" data-act="delleg" data-id="${i}" data-j="${j}">Spiel entfernen</button>`:""}</div><label>Wettbewerb<select data-leagueleg="${j}"><option value="">Bitte wählen</option>${[...new Set([...leaguesFor(draftOf(i).sport),l.league??draftOf(i).league].filter(Boolean))].map(x=>`<option ${x===(l.league??draftOf(i).league)?"selected":""}>${esc(x)}</option>`).join("")}</select></label>${(()=>{const b=draftOf(i),t0=teamField(j,0,l,b),t1=teamField(j,1,l,b);return`<div class="grid">${t0[0]}${t1[0]}</div>${t0[1]}${t1[1]}`})()}
 ${ps.map((p,k)=>`<div class="pick"><label>Auswahl ${k+1}<select data-pick="${j}.${k}"><option value="">Bitte wählen</option>${Object.entries(TIPS).filter(([g,a])=>forSport(draftOf(i)?.sport,g)||a.some(t=>spec(t,l)===p.v)).map(([g,a])=>`<optgroup label="${g}">${a.map(t=>spec(t,l)).map(t=>`<option ${!p.own&&p.v===t?"selected":""}>${esc(t)}</option>`).join("")}</optgroup>`).join("")}<option value="own" ${p.own?"selected":""}>Eigener Tipp …</option></select></label>${ps.length===1?`<label class="q">Quote<input data-k="legs.${j}.odds" type="text" inputmode="decimal" value="${esc(l.odds)}"></label>`:""}${ps.length>1?`<button type="button" data-act="delpick" data-id="${i}" data-j="${j}" data-n="${k}" aria-label="Auswahl ${k+1} entfernen">✕</button>`:""}</div>${p.own?`<label>Eigener Tipp<input data-own="${j}.${k}" value="${esc(p.v)}"></label>`:""}`).join("")}
 <div class="row"><button type="button" data-act="addpick" data-id="${i}" data-j="${j}">+ Auswahl zu diesem Spiel</button></div>
 ${ps.length>1?fld("Quote für dieses Spiel (alle Auswahlen zusammen)","legs."+j+".odds",l.odds,"text",dec):""}</div>`}
 const teamPart=(m,k)=>{m=String(m||"");const i=m.indexOf(" – ");return k?(i<0?"":m.slice(i+3)):(i<0?m:m.slice(0,i))};
-const TEAMS={"Bundesliga":["FC Bayern München","Borussia Dortmund","RB Leipzig","VfB Stuttgart","TSG Hoffenheim","Bayer Leverkusen","SC Freiburg","Eintracht Frankfurt","FC Augsburg","FSV Mainz 05","1. FC Union Berlin","Borussia Mönchengladbach","Hamburger SV","1. FC Köln","Werder Bremen","FC Schalke 04","SV Elversberg","SC Paderborn"],
+const DWM="Paddy Power World Darts Championship";
+const TEAMS={"Paddy Power World Darts Championship":["Adam Gawlas", "Adam Sevada", "Alan Soutar", "Alexander Merkx", "Andras Borbely", "Andrew Gilding", "Anton Ostlund", "Archie Self", "Beau Greaves", "Ben Robb", "Bradley Brooks", "Brayden Hall", "Brendan Dolan", "Brody Klinge", "Callan Rydz", "Cam Crabtree", "Cameron Menzies", "Carl Wilson", "Charlie Manby", "Chris Dobey", "Christian Kist", "Christian Perez", "Connor Scutt", "Cor Dekker", "Cristo Reyes", "Damon Heta", "Daniel Klose", "Daniel Larsson", "Danny Noppert", "Darius Labanauskas", "Darryl Pilgrim", "Daryl Gurney", "Dave Chisnall", "David Cameron", "David Fidler", "David Munyua", "Dawid Herberg", "Derek Coulson", "Dirk van Duijvenbode", "Fallon Sherrock", "Fred Krueger", "Gabriel Clemens", "Gary Anderson", "Gary Mawson", "Gemma Hayter", "Gerwyn Price", "Gian van Veen", "Greg Ritchie", "Haruki Muramatsu", "Henry Coates", "Ian White", "Jack Drayton", "Jamai van den Herik", "James Hurrell", "James Wade", "Jeffrey de Graaf", "Jeffrey de Zwaan", "Jermaine Wattimena", "Jesus Salate", "Jim Long", "Jimmy van Schie", "Joe Cullen", "Joe Hunt", "Jonny Clayton", "Jose Marques", "Josh Rock", "Jurjen van der Velde", "Justin Hood", "Kam Weng Cheng", "Karel Sedlacek", "Kaya Baysal", "Keane Barry", "Kevin Doets", "Kim Huybrechts", "Krzysztof Ratajski", "Leon Weber", "Lihao Wen", "Lisa Ashton", "Lok Yin Lee", "Lukas Wenig", "Luke Humphries", "Luke Littler", "Luke Woodhouse", "Madars Razma", "Maik Kuivenhoven", "Mal Cuming", "Man Lok Leung", "Mario Vandenbogaerde", "Martin Schindler", "Max Hopp", "Mensur Suljovic", "Michael Smith", "Michael van Gerwen", "Mickey Mansell", "Mike De Decker", "Motomu Sakai", "Nathan Aspinall", "Niels Zonneveld", "Niko Springer", "Nitin Kumar", "Owen Bates", "Paolo Nebrida", "Paul Krohne", "Peter Wright", "Raymond Smith", "Raymond van Barneveld", "Ricardo Pietreczko", "Richard Veenstra", "Ricky Evans", "Ritchie Edhouse", "Rob Cross", "Rob Owen", "Ross Smith", "Rudie van Staden", "Rusty-Jake Rodriguez", "Ryan Joyce", "Ryan Searle", "Ryuta Arihara", "Scott Williams", "Sebastian Bialecki", "Stef Kosters", "Stephen Bunting", "Tom Bissell", "Tom Sykes", "Tommy Morris", "Vicky Pruim", "Wessel Nijman", "William O'Connor"],"Bundesliga":["FC Bayern München","Borussia Dortmund","RB Leipzig","VfB Stuttgart","TSG Hoffenheim","Bayer Leverkusen","SC Freiburg","Eintracht Frankfurt","FC Augsburg","FSV Mainz 05","1. FC Union Berlin","Borussia Mönchengladbach","Hamburger SV","1. FC Köln","Werder Bremen","FC Schalke 04","SV Elversberg","SC Paderborn"],
 "2. Bundesliga":["VfL Wolfsburg","1. FC Heidenheim","FC St. Pauli","Hannover 96","SV Darmstadt 98","1. FC Kaiserslautern","Hertha BSC","1. FC Nürnberg","VfL Bochum","Karlsruher SC","Dynamo Dresden","Holstein Kiel","Arminia Bielefeld","1. FC Magdeburg","Eintracht Braunschweig","SpVgg Greuther Fürth","VfL Osnabrück","Energie Cottbus"],
 "Premier League":["Arsenal","Aston Villa","AFC Bournemouth","Brentford","Brighton & Hove Albion","Chelsea","Coventry City","Crystal Palace","Everton","Fulham","Hull City","Ipswich Town","Leeds United","Liverpool","Manchester City","Manchester United","Newcastle United","Nottingham Forest","Sunderland","Tottenham Hotspur"],
 "La Liga":["Deportivo Alavés","Athletic Bilbao","Atlético Madrid","FC Barcelona","Celta Vigo","Deportivo La Coruña","Elche","Espanyol Barcelona","FC Getafe","Levante","FC Málaga","CA Osasuna","Racing Santander","Rayo Vallecano","Real Betis","Real Madrid","Real Sociedad","FC Sevilla","FC Valencia","FC Villarreal"],
 "Serie A":["Atalanta Bergamo","FC Bologna","Cagliari","Como 1907","AC Florenz","Frosinone","FC Genua","Inter Mailand","Juventus Turin","Lazio Rom","US Lecce","AC Mailand","AC Monza","SSC Neapel","FC Parma","AS Rom","US Sassuolo","FC Turin","Udinese","Venezia FC"],
 "Ligue 1":["Angers SCO","AJ Auxerre","Stade Brest","Le Havre AC","Le Mans FC","RC Lens","OSC Lille","FC Lorient","Olympique Lyon","Olympique Marseille","AS Monaco","OGC Nizza","Paris FC","Paris Saint-Germain","Stade Rennes","RC Strasbourg","FC Toulouse","ES Troyes"]};
 Object.assign(TEAMS,{"Champions League": ["AEK Athen", "AS Rom", "Arsenal", "Aston Villa", "Atlético Madrid", "Bodø/Glimt", "Borussia Dortmund", "Club Brügge", "Como 1907", "FC Barcelona", "FC Bayern München", "FC Porto", "FC Villarreal", "Fenerbahçe", "Feyenoord", "Galatasaray", "Inter Mailand", "LASK", "Liverpool", "Manchester City", "Manchester United", "OSC Lille", "PSV Eindhoven", "Paris Saint-Germain", "RB Leipzig", "RC Lens", "Real Betis", "Real Madrid", "SSC Neapel", "Sabah FC", "Schachtar Donezk", "Slavia Prag", "Slovan Bratislava", "Sporting Lissabon", "VfB Stuttgart", "Viking FK"], "Europa League": ["AC Mailand", "AFC Bournemouth", "AZ Alkmaar", "Ararat-Armenia", "Bayer Leverkusen", "Benfica Lissabon", "Beşiktaş", "Celje", "Celta Vigo", "Celtic", "Crystal Palace", "Dinamo Zagreb", "Ferencváros", "Hapoel Be'er Sheva", "Jagiellonia Białystok", "Juventus Turin", "Lech Poznań", "Levski Sofia", "Lillestrøm", "NEC Nijmegen", "OFI Kreta", "Olympiakos Piräus", "Olympique Lyon", "Olympique Marseille", "Omonia Nikosia", "RB Salzburg", "RSC Anderlecht", "Real Sociedad", "Sparta Prag", "Stade Rennes", "Sturm Graz", "Sunderland", "TSG Hoffenheim", "Torreense", "Union Saint-Gilloise", "Viktoria Pilsen"], "Conference League": ["AGF Aarhus", "AS Monaco", "Ajax Amsterdam", "Atalanta Bergamo", "Borac Banja Luka", "Brann Bergen", "Brighton & Hove Albion", "Egnatia", "FC Getafe", "FC Kopenhagen", "FC Lugano", "FC Midtjylland", "FC Nordsjælland", "FC Thun", "FC Twente", "Hajduk Split", "Heart of Midlothian", "Iberia 1999", "Inter Club d'Escaldes", "Jablonec", "KAA Gent", "Kairat Almaty", "Kauno Žalgiris", "KuPS Kuopio", "Lincoln Red Imps", "Mjällby AIF", "Pafos FC", "Panathinaikos", "Riga FC", "Roter Stern Belgrad", "SC Freiburg", "Sint-Truiden", "Sporting Braga", "Trabzonspor", "Universitatea Craiova", "ZSKA Sofia"]});
-function teamField(j,k,l,b){const v=teamPart(l.match,k),label=k?"Team / Spieler 2":"Team / Spieler 1",lg=l.league??b.league,base=b.sport==="Fußball"&&TEAMS[lg];
+function teamField(j,k,l,b){const v=teamPart(l.match,k),label=b.sport==="Darts"?(k?"Spieler 2":"Spieler 1"):(k?"Team / Spieler 2":"Team / Spieler 1"),lg=l.league??b.league,base=(b.sport==="Fußball"?TEAMS[lg]&&lg!==DWM&&TEAMS[lg]:b.sport==="Darts"&&lg===DWM&&TEAMS[lg]);
 if(!base)return[fld(label,`team.${j}.${k}`,v,"text",`data-team="${j}.${k}"`),""];
 const learned=[...new Set(bets.flatMap(x=>(x.legs||[]).filter(g=>(g.league??x.league)===lg).flatMap(g=>[teamPart(g.match,0),teamPart(g.match,1)])).filter(Boolean))].filter(t=>!base.includes(t)),all=[...base,...learned].sort((x,y)=>x.localeCompare(y,"de")),own=l["own"+k]||(v&&!all.includes(v));
-return[`<label>${label}<select data-tsel="${j}.${k}"><option value="">Bitte wählen</option>${all.map(t=>`<option ${!own&&t===v?"selected":""}>${esc(t)}</option>`).join("")}<option value="own" ${own?"selected":""}>Anderes Team …</option></select></label>`,own?fld("Teamname",`team.${j}.${k}`,v,"text",`data-team="${j}.${k}"`):""]}
+return[`<label>${label}<select data-tsel="${j}.${k}"><option value="">Bitte wählen</option>${all.map(t=>`<option ${!own&&t===v?"selected":""}>${esc(t)}</option>`).join("")}<option value="own" ${own?"selected":""}>Anderes Team / anderer Spieler …</option></select></label>`,own?fld("Teamname",`team.${j}.${k}`,v,"text",`data-team="${j}.${k}"`):""]}
 document.addEventListener("change",e=>{const t=e.target;if(t.dataset.leagueleg!==undefined){const f=t.closest("[data-form]"),l=draftOf(f.dataset.form).legs[+t.dataset.leagueleg];l.league=t.value;render();return}if(t.dataset.tsel===undefined)return;const f=t.closest("[data-form]"),[j,k]=t.dataset.tsel.split("."),l=draftOf(f.dataset.form).legs[j],p=[teamPart(l.match,0),teamPart(l.match,1)];l["own"+k]=t.value==="own";p[k]=t.value==="own"?"":t.value;setMatch(l,p[0]+" – "+p[1]);render()});
 const draftOf=i=>i==="edit"?edit:drafts[+i];
 function setField(f,k,v){const el=f.querySelector(`[data-k="${k}"]`);if(el)el.value=v}
@@ -279,7 +318,7 @@ const SCOL={open:"#9aa3b8",won:"#12805c",lost:"#d33f49",void:"#9aa3b8",cashout:"
 function slip(b){const o=num(b.odds),st=num(b.stake),v=violations(b),p=profit(b),legs=b.legs||[],l0=legs[0]||{},combo=legs.length>1,all=list().filter(x=>x.id!==b.id),sp=stats(all.filter(x=>x.sport===b.sport)),bd=stats(all.filter(x=>band(num(x.odds))===band(o)));
 const t=new Date(b.date),title=l0.match||"Wette ohne Spiel",sub=combo?`Kombi · ${legs.length} Spiele`:String(l0.pick||"").split(" + ").join(" + ")||"–";
 const right=b.status==="open"?`<b>${eur(num(b.payout))}</b><span class="mut">möglich</span>`:`<b class="${p>=0?"p":"n"}">${seur(p)}</b><span class="mut">${STAT[b.status]}</span>`;
-return`<details class="bet" data-bid="${esc(b.id)}" ${openBets.has(b.id)?"open":""}><summary><span class="badge" style="color:${SCOL[b.status]||SCOL.open};background:${SBG[b.status]||SBG.open}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${SICO[b.status]||SICO.open}"/></svg></span><div class="bt"><b>${esc(title)}${combo?` <span class="mut">+${legs.length-1}</span>`:""}</b><span>${esc(sub)}</span><span class="mut">${esc([b.sport,b.league,t.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}),b.bookie].filter(Boolean).join(" · "))}</span></div><div class="br">${right}<span class="chip">${od(o)} · ${eur(st)}</span></div></summary>
+return`<details class="bet" data-bid="${esc(b.id)}" ${openBets.has(b.id)?"open":""}><summary><span class="badge" style="color:${SCOL[b.status]||SCOL.open};background:${SBG[b.status]||SBG.open}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${SICO[b.status]||SICO.open}"/></svg></span><div class="bt"><b>${esc(title)}${combo?` <span class="mut">+${legs.length-1}</span>`:""}</b><span>${esc(sub)}</span></div><div class="br">${right}</div><div class="bm"><span class="mut">${esc([b.sport,b.league,t.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}),b.bookie].filter(Boolean).join(" · "))}</span><span class="chip">${od(o)} · ${eur(st)}</span></div></summary>
 <div class="bd">${legs.map(l=>`<div class="leg"><b>${esc(l.match)}</b>${String(l.pick||"").split(" + ").filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")}${num(l.odds)?`<span class="mut">Quote ${od(l.odds)}</span>`:""}</div>`).join("")}
 <div class="facts mut">Quote entspricht ${o>1?pct(100/o):"–"} Wahrscheinlichkeit (inkl. Marge). Einsatz ${bank()>0?pct(st/bank()*100)+" der Bankroll":"–"}.<br>${esc(b.sport||"Sportart")}: ${sp.n?`${sp.w} gewonnen, ${sp.l} verloren, ${seur(sp.p)}`:"noch keine Bilanz"}. Quoten ${band(o)}: ${bd.n?`${bd.w} gewonnen, ${bd.l} verloren, ${seur(bd.p)}`:"noch keine Bilanz"}.</div>
 ${v.length?`<div class="warn">${v.map(esc).join("<br>")}</div>`:""}${ai[b.id]?`<div class="pre" id="ai-${esc(b.id)}">${esc(ai[b.id])}</div>`:""}
@@ -292,9 +331,13 @@ let confirmDel=null,calc={o:"1.80",p:"55"};
 function calcOut(){const o=num(calc.o),p=num(calc.p)/100;if(o<=1||p<=0||p>=1)return"Quote über 1 und Wahrscheinlichkeit zwischen 0 und 100 eingeben.";const ev=p*o-1,k=ev/(o-1);return`Erwartungswert je 1 € Einsatz: <b class="${ev>0?"p":"n"}">${seur(ev)}</b>. ${ev>0?`Viertel-Kelly: ${eur(Math.max(0,bank())*k/4)} Einsatz.`:"Nach deiner eigenen Schätzung lohnt sich diese Wette nicht."}`}
 const VIEWS={
 home(){const a=list(),s=stats(a),open=a.filter(b=>b.status==="open"),os=sum(open,b=>num(b.stake));let peak=num(S.start),v=peak,dd=0;a.forEach(b=>{v+=profit(b);peak=Math.max(peak,v);dd=Math.max(dd,peak-v)});
-return`<div class="grid">${kpi("Bankroll",eur(bank()),"",`${eur(os)} in offenen Wetten`)}${kpi("Gewinn / Verlust",seur(s.p),s.p<0?"n":"p",`${s.n} abgerechnet`)}${kpi("ROI",pct(s.roi),s.roi<0?"n":"p","Gewinn je Einsatz")}${kpi("Trefferquote",pct(s.hit),"",`Ø Quote ${od(s.odds)}`)}</div>
+const done=a.filter(b=>b.status==="won"||b.status==="lost"),last=done.slice(-10);let run=0;for(let i=done.length-1;i>=0&&done[i].status===done.at(-1).status;i--)run++;
+const streak=done.length?`${run} ${done.at(-1).status==="won"?(run===1?"Sieg":"Siege"):(run===1?"Niederlage":"Niederlagen")} in Folge`:"Noch keine abgerechneten Wetten";
+const tease=open.slice(-3).reverse().map(b=>`<div class="orow"><div><b>${esc((b.legs?.[0]?.match)||"Wette")}${(b.legs||[]).length>1?` <span class="mut">+${b.legs.length-1}</span>`:""}</b><span class="mut">Quote ${od(b.odds)} · Einsatz ${eur(num(b.stake))}</span></div><b>${eur(num(b.payout))}</b></div>`).join("");
+return`<section class="hero"><span class="lbl">Bankroll</span><span class="hv">${eur(bank())}</span><span class="pill ${s.p>=0?"up":"down"}">${seur(s.p)} · ${pct(s.roi)} ROI</span><div class="hstats"><div><b>${pct(s.hit)}</b><span>Trefferquote</span></div><div><b>${od(s.odds)}</b><span>Ø Quote</span></div><div><b>${eur(os)}</b><span>${open.length} offen</span></div></div></section>
+<section class="card"><div class="row sp"><h3>Form</h3><span class="mut">${esc(streak)}</span></div><div class="dots">${last.map(b=>`<i class="d ${b.status}" title="${esc(b.legs?.[0]?.match||"")}">${b.status==="won"?"S":"N"}</i>`).join("")||'<span class="mut">Die letzten 10 Wetten erscheinen hier.</span>'}</div></section>
 <section class="card"><h3>Bankroll-Verlauf</h3>${bankChart(a)}<span class="mut">Größter Rückgang vom Höchststand: ${eur(dd)}. Ein- und Auszahlungen sind im Startwert verrechnet.</span></section>
-`},
+${open.length?`<section class="card"><div class="row sp"><h3>Offene Wetten</h3><button data-tab="bets" class="link2">Alle ansehen</button></div>${tease}</section>`:""}`},
 add(){return`<label id="drop" for="file"><b>Screenshot deiner Wette auswählen</b><br><span class="mut">Die Erkennung macht Fehler. Prüfe jedes Feld vor dem Speichern.</span></label><input type="file" id="file" accept="image/*" hidden><button class="pri" data-act="clip">Aus Zwischenablage einfügen</button><div class="row"><button data-act="manual">Von Hand eintragen</button><span>${esc(busy)}</span></div>${drafts.map(form).join("")}`},
 bets(){const a=list(),st=stats(a),open=a.filter(b=>b.status==="open").length;return`${edit?form(edit,"edit"):""}<div class="sumline"><span><b>${a.length}</b> Wetten${open?` · ${open} offen`:""}</span><span class="${st.p>=0?"p":"n"}"><b>${seur(st.p)}</b></span></div>
 <input id="q" type="search" placeholder="Suchen: Team, Anbieter, Liga" value="${esc(qs)}" aria-label="Suchen">
@@ -308,14 +351,21 @@ return`<section class="card"><h3>Datensicherung</h3><span class="mut">Deine Date
 const TABS={home:"Übersicht",add:"Neue Wette",bets:"Meine Wetten",money:"Bankroll"};
 /* Sportarten und passende Tipps */
 const BOOKIES=["Winamax","Neobet","Betano","Tipico","Bet365","Andere"];
+const leaguesFor=sp=>sp==="Darts"?[DWM,"Andere"]:LEAGUES.filter(x=>x!==DWM);
 const LEAGUES=["Bundesliga","2. Bundesliga","Premier League","La Liga","Serie A","Ligue 1","Champions League","Europa League","Conference League","Mixed","Andere"];
 const SPORTS=["Fußball","Darts","Tennis","Basketball","Handball","Eishockey","American Football","Sonstiges"];
 TIPS["Sieger (Spieler)"]=["Spieler 1 gewinnt","Spieler 2 gewinnt"];
-TIPS["180er"]=[...[3,4,5,6,7,8,9].flatMap(n=>[`Über ${n},5 180er`,`Unter ${n},5 180er`]),"Spieler 1 mehr 180er","Spieler 2 mehr 180er"];
+const h180=[3,4,5,6,7,8,9,10,11,12,14,16,18,20,22,25];
+TIPS["Satzhandicap"]=[1,2].flatMap(p=>["-","+"].flatMap(v=>["1,5","2,5","3,5","4,5","5,5"].map(n=>`Spieler ${p} Satzhandicap ${v}${n}`)));
+TIPS["Meiste 180er"]=["Spieler 1 wirft die meisten 180er","Spieler 2 wirft die meisten 180er","Gleich viele 180er"];
+TIPS["Erste 180"]=["Spieler 1 wirft die erste 180","Spieler 2 wirft die erste 180"];
+TIPS["180er gesamt"]=h180.flatMap(n=>[`Über ${n},5 180er`,`Unter ${n},5 180er`]);
+TIPS["Höchster Checkout"]=["Spieler 1 hat den höchsten Checkout","Spieler 2 hat den höchsten Checkout",...["100,5","120,5","140,5"].flatMap(n=>[`Höchster Checkout über ${n}`,`Höchster Checkout unter ${n}`])];
+TIPS["Anzahl Sätze"]=["3,5","4,5","5,5","6,5","7,5","8,5","9,5","10,5"].flatMap(n=>[`Über ${n} Sätze`,`Unter ${n} Sätze`]);
 TIPS["Handicap Spieler"]=[1,2].flatMap(p=>["-1,5","+1,5","-2,5","+2,5"].map(h=>`Spieler ${p} Handicap ${h}`));
-const forSport=(sp,g)=>{const player=["Sieger (Spieler)","180er","Handicap Spieler"];if(sp==="Darts")return player.includes(g);if(sp==="Tennis")return g!=="180er"&&player.includes(g);if(sp==="Fußball"||!sp)return !player.includes(g);return g==="Gewinner"};
+const forSport=(sp,g)=>{const player=["Sieger (Spieler)","Handicap Spieler"],dart=["Sieger (Spieler)","Satzhandicap","Meiste 180er","Erste 180","180er gesamt","Höchster Checkout","Anzahl Sätze"];if(sp==="Darts")return dart.includes(g);if(sp==="Tennis")return player.includes(g);if(sp==="Fußball"||!sp)return !player.includes(g);return g==="Gewinner"};
 const suggest=k=>`<datalist id="dl-${k}">${[...new Set(bets.map(b=>b[k]).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join("")}</datalist>`;
-document.addEventListener("change",e=>{if(e.target.dataset.sport!==undefined){draftOf(e.target.closest("[data-form]").dataset.form).sport=e.target.value;render()}});
+document.addEventListener("change",e=>{if(e.target.dataset.sport!==undefined){const d=draftOf(e.target.closest("[data-form]").dataset.form);d.sport=e.target.value;const ok=leaguesFor(d.sport);if(d.sport==="Darts"){if(!ok.includes(d.league))d.league=DWM;(d.legs||[]).forEach(l=>{if(!ok.includes(l.league))l.league=DWM})}else{if(d.league===DWM)d.league="";(d.legs||[]).forEach(l=>{if(l.league===DWM)l.league=""})}render()}});
 /* Analyse */
 let aSport="";
 const settled=a=>a.filter(b=>b.status==="won"||b.status==="lost");
@@ -326,7 +376,7 @@ function profitBy(title,a,keys){const r=groups(a.filter(b=>b.status!=="open"&&b.
 return`<section class="card"><h3>${title}</h3>${r.map(x=>`<div class="bar"><span>${esc(x.k)} <span class="mut">(${x.n})</span></span><span class="track"><i style="${x.p>=0?"left:50%":"right:50%"};border-radius:4px;width:${Math.abs(x.p)/mx*50}%;background:var(--${x.p>=0?"pos":"neg"})"></i></span><span style="text-align:right">${seur(x.p)}</span></div>`).join("")||'<p class="mut">Noch keine abgerechneten Wetten.</p>'}</section>`}
 const legLeagues=b=>{const a=[...new Set((b.legs||[]).map(l=>l.league).filter(Boolean))];return a.length?a:[b.league||""]};
 const kind=b=>(b.legs||[]).length>1?"Kombi":"Einzel";
-const tipType=p=>/180/.test(p)?"180er":/handicap/i.test(p)?"Handicap":/doppelte|oder/i.test(p)?"Doppelte Chance":/beide/i.test(p)?"Beide treffen":/über|unter/i.test(p)?"Über/Unter":/trifft/i.test(p)?"Team-Tore":/gewinn|sieg|unentschieden/i.test(p)?"Sieger":"Sonstige";
+const tipType=p=>/checkout/i.test(p)?"Checkout":/\bsätze\b/i.test(p)?"Anzahl Sätze":/180/.test(p)?"180er":/handicap/i.test(p)?"Handicap":/doppelte|oder/i.test(p)?"Doppelte Chance":/beide/i.test(p)?"Beide treffen":/über|unter/i.test(p)?"Über/Unter":/trifft/i.test(p)?"Team-Tore":/gewinn|sieg|unentschieden/i.test(p)?"Sieger":"Sonstige";
 const tipTypes=b=>(b.legs||[]).flatMap(l=>String(l.pick||"").split(" + ").filter(Boolean).map(tipType));
 function analysis(){const every=list(),sports=[...new Set(every.map(b=>b.sport||"Ohne Angabe"))],a=every.filter(b=>!aSport||(b.sport||"Ohne Angabe")===aSport),s=stats(a);
 const both=(t,k)=>profitBy(`${t}: Gewinn`,a,k)+rate(`${t}: Trefferquote`,a,k);
