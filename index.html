@@ -285,7 +285,7 @@ const TEAMS={"Paddy Power World Darts Championship":["Adam Gawlas", "Adam Sevada
 "Serie A":["Atalanta Bergamo","FC Bologna","Cagliari","Como 1907","AC Florenz","Frosinone","FC Genua","Inter Mailand","Juventus Turin","Lazio Rom","US Lecce","AC Mailand","AC Monza","SSC Neapel","FC Parma","AS Rom","US Sassuolo","FC Turin","Udinese","Venezia FC"],
 "Ligue 1":["Angers SCO","AJ Auxerre","Stade Brest","Le Havre AC","Le Mans FC","RC Lens","OSC Lille","FC Lorient","Olympique Lyon","Olympique Marseille","AS Monaco","OGC Nizza","Paris FC","Paris Saint-Germain","Stade Rennes","RC Strasbourg","FC Toulouse","ES Troyes"]};
 Object.assign(TEAMS,{"Champions League": ["AEK Athen", "AS Rom", "Arsenal", "Aston Villa", "Atlético Madrid", "Bodø/Glimt", "Borussia Dortmund", "Club Brügge", "Como 1907", "FC Barcelona", "FC Bayern München", "FC Porto", "FC Villarreal", "Fenerbahçe", "Feyenoord", "Galatasaray", "Inter Mailand", "LASK", "Liverpool", "Manchester City", "Manchester United", "OSC Lille", "PSV Eindhoven", "Paris Saint-Germain", "RB Leipzig", "RC Lens", "Real Betis", "Real Madrid", "SSC Neapel", "Sabah FC", "Schachtar Donezk", "Slavia Prag", "Slovan Bratislava", "Sporting Lissabon", "VfB Stuttgart", "Viking FK"], "Europa League": ["AC Mailand", "AFC Bournemouth", "AZ Alkmaar", "Ararat-Armenia", "Bayer Leverkusen", "Benfica Lissabon", "Beşiktaş", "Celje", "Celta Vigo", "Celtic", "Crystal Palace", "Dinamo Zagreb", "Ferencváros", "Hapoel Be'er Sheva", "Jagiellonia Białystok", "Juventus Turin", "Lech Poznań", "Levski Sofia", "Lillestrøm", "NEC Nijmegen", "OFI Kreta", "Olympiakos Piräus", "Olympique Lyon", "Olympique Marseille", "Omonia Nikosia", "RB Salzburg", "RSC Anderlecht", "Real Sociedad", "Sparta Prag", "Stade Rennes", "Sturm Graz", "Sunderland", "TSG Hoffenheim", "Torreense", "Union Saint-Gilloise", "Viktoria Pilsen"], "Conference League": ["AGF Aarhus", "AS Monaco", "Ajax Amsterdam", "Atalanta Bergamo", "Borac Banja Luka", "Brann Bergen", "Brighton & Hove Albion", "Egnatia", "FC Getafe", "FC Kopenhagen", "FC Lugano", "FC Midtjylland", "FC Nordsjælland", "FC Thun", "FC Twente", "Hajduk Split", "Heart of Midlothian", "Iberia 1999", "Inter Club d'Escaldes", "Jablonec", "KAA Gent", "Kairat Almaty", "Kauno Žalgiris", "KuPS Kuopio", "Lincoln Red Imps", "Mjällby AIF", "Pafos FC", "Panathinaikos", "Riga FC", "Roter Stern Belgrad", "SC Freiburg", "Sint-Truiden", "Sporting Braga", "Trabzonspor", "Universitatea Craiova", "ZSKA Sofia"]});
-function teamField(j,k,l,b){const v=teamPart(l.match,k),label=b.sport==="Darts"?(k?"Spieler 2":"Spieler 1"):(k?"Team / Spieler 2":"Team / Spieler 1"),lg=l.league??b.league,base=(b.sport==="Fußball"?TEAMS[lg]&&lg!==DWM&&TEAMS[lg]:b.sport==="Darts"&&lg===DWM&&TEAMS[lg]);
+function teamField(j,k,l,b){const v=teamPart(l.match,k),label=["Darts","Tennis"].includes(b.sport)?(k?"Spieler 2":"Spieler 1"):["Fußball","Basketball","Handball","Eishockey","American Football"].includes(b.sport)?(k?"Team 2":"Team 1"):(k?"Team / Spieler 2":"Team / Spieler 1"),lg=l.league??b.league,base=(b.sport==="Fußball"?TEAMS[lg]&&lg!==DWM&&TEAMS[lg]:b.sport==="Darts"&&lg===DWM&&TEAMS[lg]);
 if(!base)return[fld(label,`team.${j}.${k}`,v,"text",`data-team="${j}.${k}"`),""];
 const learned=[...new Set(bets.flatMap(x=>(x.legs||[]).filter(g=>(g.league??x.league)===lg).flatMap(g=>[teamPart(g.match,0),teamPart(g.match,1)])).filter(Boolean))].filter(t=>!base.includes(t)),all=[...base,...learned].sort((x,y)=>x.localeCompare(y,"de")),own=l["own"+k]||(v&&!all.includes(v));
 return[`<label>${label}<select data-tsel="${j}.${k}"><option value="">Bitte wählen</option>${all.map(t=>`<option ${!own&&t===v?"selected":""}>${esc(t)}</option>`).join("")}<option value="own" ${own?"selected":""}>Anderes Team / anderer Spieler …</option></select></label>`,own?fld("Teamname",`team.${j}.${k}`,v,"text",`data-team="${j}.${k}"`):""]}
@@ -421,7 +421,8 @@ return`<section class="card"><h3>Datensicherung</h3><div class="row"><button dat
 const TABS={home:"Übersicht",add:"Neue Wette",bets:"Meine Wetten",money:"Bankroll"};
 /* Sportarten und passende Tipps */
 const BOOKIES=["Winamax","Neobet","Betano","Tipico","Bet365","Andere"];
-const leaguesFor=sp=>sp==="Darts"?[DWM,"Andere"]:LEAGUES.filter(x=>x!==DWM);
+const SLEAGUES={"Darts":[DWM,"Andere"],"Tennis":["Grand Slam","ATP Tour","WTA Tour","Davis Cup","Andere"],"Basketball":["NBA","EuroLeague","BBL","NCAA","Andere"],"Handball":["Handball-Bundesliga","Champions League","Länderspiele","Andere"],"Eishockey":["NHL","DEL","Champions Hockey League","Andere"],"American Football":["NFL","NCAA","Andere"],"Sonstiges":["Andere"]};
+const leaguesFor=sp=>SLEAGUES[sp]||LEAGUES.filter(x=>x!==DWM);
 const LEAGUES=["Bundesliga","2. Bundesliga","Premier League","La Liga","Serie A","Ligue 1","Champions League","Europa League","Conference League","Mixed","Andere"];
 const SPORTS=["Fußball","Darts","Tennis","Basketball","Handball","Eishockey","American Football","Sonstiges"];
 TIPS["Sieger (Spieler)"]=["Spieler 1 gewinnt","Spieler 2 gewinnt"];
@@ -433,9 +434,30 @@ TIPS["180er gesamt"]=h180.flatMap(n=>[`Über ${n},5 180er`,`Unter ${n},5 180er`]
 TIPS["Höchster Checkout"]=["Spieler 1 hat den höchsten Checkout","Spieler 2 hat den höchsten Checkout",...["100,5","120,5","140,5"].flatMap(n=>[`Höchster Checkout über ${n}`,`Höchster Checkout unter ${n}`])];
 TIPS["Anzahl Sätze"]=["3,5","4,5","5,5","6,5","7,5","8,5","9,5","10,5"].flatMap(n=>[`Über ${n} Sätze`,`Unter ${n} Sätze`]);
 TIPS["Handicap Spieler"]=[1,2].flatMap(p=>["-1,5","+1,5","-2,5","+2,5"].map(h=>`Spieler ${p} Handicap ${h}`));
-const forSport=(sp,g)=>{const player=["Sieger (Spieler)","Handicap Spieler"],dart=["Sieger (Spieler)","Satzhandicap","Meiste 180er","Erste 180","180er gesamt","Höchster Checkout","Anzahl Sätze"];if(sp==="Darts")return dart.includes(g);if(sp==="Tennis")return player.includes(g);if(sp==="Fußball"||!sp)return !player.includes(g);return g==="Gewinner"};
+const rg=(a,f)=>a.flatMap(f),ou=(ns,suf)=>ns.flatMap(n=>[`Über ${n} ${suf}`,`Unter ${n} ${suf}`]),hc=(ns,w,t="Team")=>[1,2].flatMap(p=>["-","+"].flatMap(v=>ns.map(n=>`${t} ${p} ${w} ${v}${n}`)));
+TIPS["Sieger (Team)"]=["Team 1 gewinnt","Team 2 gewinnt"];
+TIPS["Punkte gesamt"]=ou(["140,5","150,5","160,5","170,5","180,5","190,5","200,5","210,5","220,5","230,5","240,5"],"Punkte");
+TIPS["Punkte-Handicap"]=hc(["1,5","2,5","3,5","4,5","5,5","6,5","7,5","8,5","10,5","12,5"],"Punkte-Handicap");
+TIPS["Handball Tore"]=ou(["45,5","50,5","52,5","55,5","57,5","60,5","62,5","65,5"],"Tore");
+TIPS["Handball Handicap"]=hc(["1,5","2,5","3,5","4,5","5,5","6,5"],"Handicap");
+TIPS["Eishockey Tore"]=ou(["3,5","4,5","5,5","6,5","7,5"],"Tore");
+TIPS["Eishockey Handicap"]=hc(["1,5","2,5"],"Handicap");
+TIPS["Football Punkte"]=ou(["35,5","38,5","41,5","44,5","47,5","50,5","53,5","56,5"],"Punkte");
+TIPS["Football Handicap"]=hc(["1,5","2,5","3,5","4,5","6,5","7,5","9,5","10,5","13,5"],"Punkte-Handicap");
+TIPS["Spielehandicap"]=hc(["1,5","2,5","3,5","4,5","5,5","6,5"],"Spielehandicap","Spieler");
+TIPS["Sätze gesamt"]=ou(["2,5","3,5","4,5"],"Sätze");
+TIPS["Spiele gesamt"]=ou(["18,5","20,5","21,5","22,5","23,5","24,5","26,5","28,5","30,5","35,5","38,5"],"Spiele");
+const SPORT_TIPS={"Fußball":["Gewinner","Team 1 Tore","Team 2 Tore","Tore gesamt","Handicap","Beide treffen","Team-Tore gesamt","Doppelte Chance"],
+"Darts":["Sieger (Spieler)","Satzhandicap","Meiste 180er","Erste 180","180er gesamt","Höchster Checkout","Anzahl Sätze"],
+"Tennis":["Sieger (Spieler)","Handicap Spieler","Spielehandicap","Sätze gesamt","Spiele gesamt"],
+"Basketball":["Sieger (Team)","Punkte-Handicap","Punkte gesamt"],
+"Handball":["Gewinner","Handball Handicap","Handball Tore"],
+"Eishockey":["Gewinner","Sieger (Team)","Eishockey Handicap","Eishockey Tore"],
+"American Football":["Sieger (Team)","Football Handicap","Football Punkte"],
+"Sonstiges":["Gewinner","Sieger (Spieler)"]};
+const forSport=(sp,g)=>(SPORT_TIPS[sp||"Fußball"]||SPORT_TIPS["Sonstiges"]).includes(g);
 const suggest=k=>`<datalist id="dl-${k}">${[...new Set(bets.map(b=>b[k]).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join("")}</datalist>`;
-document.addEventListener("change",e=>{if(e.target.dataset.sport!==undefined){const d=draftOf(e.target.closest("[data-form]").dataset.form);d.sport=e.target.value;const ok=leaguesFor(d.sport);if(d.sport==="Darts"){if(!ok.includes(d.league))d.league=DWM;(d.legs||[]).forEach(l=>{if(!ok.includes(l.league))l.league=DWM})}else{if(d.league===DWM)d.league="";(d.legs||[]).forEach(l=>{if(l.league===DWM)l.league=""})}render()}});
+document.addEventListener("change",e=>{if(e.target.dataset.sport!==undefined){const d=draftOf(e.target.closest("[data-form]").dataset.form);d.sport=e.target.value;const ok=leaguesFor(d.sport),fix=x=>ok.includes(x)?x:d.sport==="Darts"?DWM:"";d.league=d.league?fix(d.league):(d.sport==="Darts"?DWM:"");(d.legs||[]).forEach(l=>{l.league=l.league?fix(l.league):(d.sport==="Darts"?DWM:l.league)});(d.legs||[]).forEach(l=>(picksOf(l)).forEach(p=>{if(p.own||!p.v)return;const fits=Object.entries(TIPS).some(([n,t])=>forSport(d.sport,n)&&t.some(x=>spec(x,l)===p.v));if(!fits&&allTips().some(x=>spec(x,l)===p.v))p.v=""}));render()}});
 /* Analyse */
 let aSport="";
 const settled=a=>a.filter(b=>b.status==="won"||b.status==="lost");
